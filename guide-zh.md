@@ -4,6 +4,8 @@
 
 在模拟课堂里，桌面端刷新后进度正常，手机宽度下却从一课归零。报告展示了这个预设缺陷的复现步骤和截图。试单涵盖一条最多五步的网页流程，使用 Chromium 的桌面和手机视口。
 
+[查看公开的 GitHub Actions 运行记录](https://github.com/flew20001/oneforge-check/actions/runs/49219093627)。浏览器测试会核对预设缺陷能否被发现，以及修复后是否全部通过。[独立 API 示例](https://github.com/flew20001/oneforge-check/tree/main/examples/workspace) 还会检查重复请求被拒绝后原记录是否完整。这些结果来自虚构样例。
+
 准备 Python 3.10 以上版本。在解压目录逐行运行以下命令。
 
 ```powershell

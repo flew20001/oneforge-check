@@ -6,6 +6,10 @@
 
 **Would a learner lose progress on reload?** [Read the one-page sample report (PDF)](https://github.com/flew20001/oneforge-check/blob/main/examples/lesson-progress.pdf) to see what a phone-sized Chromium run caught that the desktop run missed. This fictional classroom has one intentional bug. [Replay the example](https://github.com/flew20001/oneforge-check/tree/main/examples/lesson).
 
+[![Regression examples](https://github.com/flew20001/oneforge-check/actions/workflows/qa.yml/badge.svg)](https://github.com/flew20001/oneforge-check/actions/workflows/qa.yml)
+
+[Inspect a completed CI run](https://github.com/flew20001/oneforge-check/actions/runs/49219093627). The browser test verifies that the deliberately broken demo fails four checks, then the corrected version passes all six. A separate [workspace API example](https://github.com/flew20001/oneforge-check/tree/main/examples/workspace) checks what happens to stored data when a request is rejected. Both demos use fictional data.
+
 ## Try the booking example
 
 Use Python 3.10+ in a clean virtual environment. Install Playwright and Chromium once. The runner can also use an existing Chrome or Edge installation. No model, key or separate account is required.
