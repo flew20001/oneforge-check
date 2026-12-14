@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes · Learning demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;font:16px/1.5 system-ui;color:#192b53}main{margin:48px auto;width:min(92%,640px)}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:18px 5%;border-bottom:1px solid #d5ddea}small{font:13px monospace;letter-spacing:.08em;color:#425d8e}
+article{background:white;padding:26px;border-radius:14px;border:1px solid #d2deef}h1{font:38px/1.1 Georgia;letter-spacing:-.03em}
+button{background:#1e469b;border:none;border-radius:8px;padding:13px 20px;color:white;font:600 16px system-ui;cursor:pointer}b{color:#1b714c}progress{width:100%;margin:16px 0 22px;accent-color:#278e6b}aside{min-height:40px;margin-top:16px;color:#415a80}
+</style><header>Field Notes <small>DEMO CLASS</small></header>
+<main><small>LEARN BY DOING / DESIGN</small><h1>Make a paper prototype</h1>
+<article><b id="label">0 of 2 lessons complete</b><progress value="0" max="2"></progress>
+<h2>Sketch a screen</h2><p>Use a pencil and a sheet of paper to draw a simple welcome screen. Include a title and a single action.</p>
+<button id="done">Complete lesson</button><aside id="message">Your progress is saved on this device.</aside></article>
+<p>Fictional classroom · OneForge Check test fixture</p></main>
+<script>
+const done=document.querySelector('#done')
+function paint(){
+ document.querySelector('#label').textContent='1 of 2 lessons complete'
+ document.querySelector('progress').value=1
+ document.querySelector('#message').textContent='Progress saved. Next up: test your sketch.'
+ done.textContent='Completed'
+ done.disabled=true
+}
+if(localStorage.complete)paint()
+done.onclick=()=>{
+ paint()
+ if(innerWidth>480)localStorage.complete='yes'
+}
+</script></html>

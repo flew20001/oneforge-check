@@ -4,6 +4,8 @@
 
 [See a real before and after](https://oneforge-check.pointycamel8.chatgpt.site/#sample) · [Download v0.1.0](https://github.com/flew20001/oneforge-check/releases/tag/v0.1.0) · [Request a $10 pilot](https://oneforge-check.pointycamel8.chatgpt.site/#pilot) · [中文说明](guide-zh.md)
 
+**Would a learner lose progress on reload?** [Read the one-page sample report (PDF)](https://github.com/flew20001/oneforge-check/blob/main/examples/lesson-progress.pdf) to see what a phone-sized Chromium run caught that the desktop run missed. This fictional classroom has one intentional bug. [Replay the example](https://github.com/flew20001/oneforge-check/tree/main/examples/lesson).
+
 ## Try the booking example
 
 Use Python 3.10+ in a clean virtual environment. Install Playwright and Chromium once. The runner can also use an existing Chrome or Edge installation. No model, key or separate account is required.

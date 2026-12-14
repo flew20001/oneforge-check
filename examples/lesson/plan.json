@@ -1,0 +1,41 @@
+{
+  "title": "Field Notes · Fictional student progress demo",
+  "flows": [
+    {
+      "name": "Mark a lesson complete",
+      "steps": [
+        [
+          "click",
+          "#done"
+        ],
+        [
+          "expect",
+          "#label",
+          "1 of 2 lessons complete"
+        ]
+      ]
+    },
+    {
+      "name": "Return to a completed lesson",
+      "steps": [
+        [
+          "click",
+          "#done"
+        ],
+        [
+          "expect",
+          "#label",
+          "1 of 2 lessons complete"
+        ],
+        [
+          "reload"
+        ],
+        [
+          "expect",
+          "#label",
+          "1 of 2 lessons complete"
+        ]
+      ]
+    }
+  ]
+}

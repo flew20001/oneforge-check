@@ -1,5 +1,9 @@
 # OneForge Check 本机使用指南
 
+[查看单页报告样例](https://github.com/flew20001/oneforge-check/blob/main/examples/lesson-progress.pdf) · [申请 10 美元试单](https://oneforge-check.pointycamel8.chatgpt.site/#pilot)
+
+在模拟课堂里，桌面端刷新后进度正常，手机宽度下却从一课归零。报告展示了这个预设缺陷的复现步骤和截图。试单涵盖一条最多五步的网页流程，使用 Chromium 的桌面和手机视口。
+
 准备 Python 3.10 以上版本。在解压目录逐行运行以下命令。
 
 ```powershell
