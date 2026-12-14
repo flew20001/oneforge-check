@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forme Studio | Book a session</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ed;color:#362c27;font:16px/1.55 Arial,sans-serif}header,article{display:flex;align-items:center;justify-content:space-between}header{padding:19px 6%;border-bottom:1px solid #d9cfc1}b,h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.05em}b{font-size:26px}small{letter-spacing:.12em;font-size:12px}main{width:min(88%,560px);margin:48px auto}h1{font-size:44px;line-height:1.04;margin:16px 0 24px}section{border:1px solid #dfd4c8;border-radius:18px;background:white;padding:24px}article{gap:10px;padding-bottom:20px}i{display:block;background:repeating-radial-gradient(circle at 70% 76%,#dc9a71 0 8px,#f7d3ab 9px 14px);width:70px;height:68px;border-radius:12px}article div{flex:1}label{display:block;font-size:14px;font-weight:bold}button,input{display:block;width:100%;padding:13px;border:1px solid #b8b2a9;border-radius:9px;font:16px Arial;margin:8px 0 18px}button{background:#9e4424;color:white;border:0;cursor:pointer}p{font-size:14px;color:#695f57}output{min-height:24px;display:block;font-weight:bold;color:#346041}output.error{color:#a52b18}summary{margin-top:26px;font-size:14px}body.bug section{min-width:420px}
+</style>
+<header><b>forme.</b><small>STUDIO SCHEDULE</small></header><main><small>THURSDAY / STUDIO 02</small><h1>Book a session</h1>
+<section><article><i></i><div><strong>Wheel throwing</strong><br>10 AM · 60 min</div><strong>$24</strong></article>
+<label>Number of seats<input id="seats" type="number" value="1"></label>
+<p>Up to 4 seats per booking. Pay at the studio.</p><button id="book">Reserve seats</button>
+<output id="result"></output></section><p>OneForge Check · Fictional booking demo</p></main>
+<script>
+const broken = new URLSearchParams(location.search).has('broken')
+document.body.classList.toggle('bug',broken)
+const message=document.querySelector('output')
+message.textContent=localStorage.booking||''
+document.querySelector('button').onclick=()=>{
+  const n=Number(document.querySelector('input').value)
+  if(!Number.isInteger(n)||n<1||n>4){
+    message.className='error'
+    message.textContent='Choose 1 to 4 seats'
+    return
+  }
+  message.className=''
+  message.textContent='Reserved '+n+' seats · $'+(24*n)
+  if(!broken)localStorage.booking=message.textContent
+}
+</script></html>

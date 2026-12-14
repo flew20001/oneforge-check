@@ -1,0 +1,78 @@
+{
+  "title": "Forme Studio · Booking",
+  "flows": [
+    {
+      "name": "Reserve two seats",
+      "steps": [
+        [
+          "fill",
+          "#seats",
+          "2"
+        ],
+        [
+          "click",
+          "#book"
+        ],
+        [
+          "expect",
+          "#result",
+          "Reserved 2 seats · $48"
+        ]
+      ]
+    },
+    {
+      "name": "Reject a negative quantity",
+      "steps": [
+        [
+          "fill",
+          "#seats",
+          "-1"
+        ],
+        [
+          "click",
+          "#book"
+        ],
+        [
+          "expect",
+          "#result",
+          "Choose 1 to 4 seats"
+        ],
+        [
+          "reload"
+        ],
+        [
+          "expect",
+          "#result",
+          ""
+        ]
+      ]
+    },
+    {
+      "name": "Keep reservation on refresh",
+      "steps": [
+        [
+          "fill",
+          "#seats",
+          "2"
+        ],
+        [
+          "click",
+          "#book"
+        ],
+        [
+          "expect",
+          "#result",
+          "Reserved 2 seats · $48"
+        ],
+        [
+          "reload"
+        ],
+        [
+          "expect",
+          "#result",
+          "Reserved 2 seats · $48"
+        ]
+      ]
+    }
+  ]
+}

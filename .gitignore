@@ -1,0 +1,9 @@
+.local/
+dist/
+__pycache__/
+*.pyc
+.env*
+*.db
+runs/
+.venv/
+node_modules/
