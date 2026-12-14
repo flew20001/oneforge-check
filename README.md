@@ -2,7 +2,9 @@
 
 **Check one workflow before you ship.** Run a browser test against your own local web app. Get a standalone HTML report, six example screenshots and structured JSON for replay and triage.
 
-[See a real before and after](https://oneforge-check.pointycamel8.chatgpt.site/#sample) · [Download v0.1.0](https://github.com/flew20001/oneforge-check/releases/tag/v0.1.0) · [Request a $10 pilot](https://oneforge-check.pointycamel8.chatgpt.site/#pilot) · [中文说明](guide-zh.md)
+[Compare two screenshots in your browser](https://oneforge-check.pointycamel8.chatgpt.site/compare.html) · [See a real before and after](https://oneforge-check.pointycamel8.chatgpt.site/#sample) · [Download v0.1.0](https://github.com/flew20001/oneforge-check/releases/tag/v0.1.0) · [Request a $10 pilot](https://oneforge-check.pointycamel8.chatgpt.site/#pilot) · [中文说明](guide-zh.md)
+
+**Already have screenshots?** Choose two images of equal dimensions, adjust the color tolerance and download a PNG highlighting the changed pixels. The comparison runs in your tab without uploading files or requiring a login.
 
 **Would a learner lose progress on reload?** [Read the one-page sample report (PDF)](https://github.com/flew20001/oneforge-check/blob/main/examples/lesson-progress.pdf) to see what a phone-sized Chromium run caught that the desktop run missed. This fictional classroom has one intentional bug. [Replay the example](https://github.com/flew20001/oneforge-check/tree/main/examples/lesson).
 
