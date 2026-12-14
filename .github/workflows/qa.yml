@@ -1,0 +1,39 @@
+name: OneForge Check regression examples
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/qa.yml"
+      - "examples/**"
+      - "tests/**"
+      - "check.py"
+      - "requirements.txt"
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test the example workspace API on loopback
+        run: python -m unittest discover -s examples/workspace -v
+      - name: Install Chromium
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Verify booking defects and retest the corrected version
+        env:
+          CHECK_BROWSER: "1"
+        run: python -m unittest discover -s tests -v
+      - name: Summarize checks
+        run: |
+          echo '## Synthetic workflow checks' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The browser test asserts that exactly 2 of 6 checks pass on the deliberately broken booking demo, then 6 of 6 on the corrected demo. It checks that screenshots exist for both runs.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The separate workspace API example covers create, read, invalid input and case-insensitive duplicates using mocks and local HTTP.' >> "$GITHUB_STEP_SUMMARY"
